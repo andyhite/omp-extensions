@@ -1,0 +1,12 @@
+{
+	"name": "andyhite",
+	"owner": {
+		"name": "Andy Hite",
+		"email": "andy@andyhite.com"
+	},
+	"metadata": {
+		"description": "Small extensions for omp by Andy Hite",
+		"pluginRoot": "./plugins"
+	},
+	"plugins": []
+}
