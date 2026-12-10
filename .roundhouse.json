@@ -1,0 +1,7 @@
+{
+	"check": "bun run check",
+	"budget": {
+		"issue": 10,
+		"run": 50
+	}
+}
