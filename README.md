@@ -31,36 +31,62 @@ omp plugin install <plugin>@andyhite
 | ------ | ----------- |
 | _none yet_ | |
 
-## Adding a plugin
+## Development
 
-1. Create `plugins/<name>/` with a `package.json`:
+Needs [Bun](https://bun.sh). Extensions are TypeScript, run by omp directly (no build step).
+
+```
+.omp-plugin/marketplace.json   catalog: one entry per plugin
+plugins/<name>/
+  package.json                 name matches the catalog entry; omp.extensions lists entry files
+  index.ts                     export default function (pi: ExtensionAPI) { … }
+  *.test.ts                    bun tests (optional)
+  skills/ commands/ tools/ …   other conventional plugin content (optional)
+test/marketplace.test.ts       keeps the catalog and plugins/ in sync
+```
+
+The root is a Bun workspace over `plugins/*`. `@oh-my-pi/pi-coding-agent` is a root dev dependency, for types only (`import type`); omp provides it at runtime.
+
+```sh
+bun install
+bun run check   # frozen install, tsc --noEmit, bun test
+```
+
+### Adding a plugin
+
+1. Create `plugins/<name>/package.json`:
 
    ```json
    {
    	"name": "<name>",
    	"version": "0.1.0",
+   	"private": true,
+   	"type": "module",
    	"description": "What it does",
    	"license": "MIT",
    	"omp": { "extensions": ["./index.ts"] }
    }
    ```
 
-   Skills, commands, tools, hooks and `.mcp.json` can sit alongside it in their conventional directories.
+2. Write `plugins/<name>/index.ts`:
 
-2. Add an entry to `.omp-plugin/marketplace.json`. Bare-name sources resolve under `./plugins`:
+   ```ts
+   import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
+
+   export default function (pi: ExtensionAPI) {
+   	// pi.registerCommand(…), pi.registerTool(…), pi.on(…)
+   }
+   ```
+
+3. Add a catalog entry to `.omp-plugin/marketplace.json`. The source is the bare directory name, resolved under `./plugins`:
 
    ```json
    { "name": "<name>", "description": "What it does", "source": "<name>" }
    ```
 
-3. Test locally from a checkout:
-
-   ```
-   /marketplace add ./
-   /marketplace install <name>@andyhite
-   ```
-
-4. Add a row to the table above.
+4. Run `bun install && bun run check`.
+5. Try it from this checkout: `/marketplace add ./`, then `/marketplace install <name>@andyhite`.
+6. Add a row to the Plugins table.
 
 ## License
 

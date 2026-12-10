@@ -1,0 +1,14 @@
+{
+	"name": "omp-extensions",
+	"private": true,
+	"type": "module",
+	"workspaces": ["plugins/*"],
+	"scripts": {
+		"check": "bun install --frozen-lockfile && tsc --noEmit && bun test"
+	},
+	"devDependencies": {
+		"@oh-my-pi/pi-coding-agent": "^19.4.11",
+		"@types/bun": "latest",
+		"typescript": "^5.9.0"
+	}
+}
